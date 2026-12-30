@@ -1,7 +1,6 @@
 > [!IMPORTANT]
 > `retry_core` is currently in beta and under active development.
 > APIs may change before the stable `v1.0.0` release.
-> The crate currently has no test suite or benchmarks.
 > Production use is not recommended yet.
 
 <h1 align="center">Retry Core</h1>
@@ -32,6 +31,17 @@ For prerelease versions, specify the version explicitly if required:
 ```bash
 cargo add retry_core@1.0.0-beta.1
 ```
+
+## Benchmarks
+
+Run `cargo bench --bench attempts` to compare blocking calls with immediately
+ready futures. Each mode succeeds on the first or fourth attempt, or exhausts
+all eight attempts. The benchmark checks the outcomes before timing and reports
+the median of 11 batches of 100,000 calls, both per call and per attempt.
+
+Compare runs on the same machine and toolchain. The numbers include the small
+test operation and, for futures, polling, but no executor, I/O, or retry delay.
+The benchmark uses the standard library; the crate remains `no_std`.
 
 ## Issues
 
